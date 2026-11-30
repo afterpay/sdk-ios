@@ -21,7 +21,7 @@ jobs:
       workspace: Afterpay.xcworkspace
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4.4.0
 
     - name: List Available Simulators
       run: xcrun simctl list devices available
@@ -39,7 +39,7 @@ jobs:
         fi
 
     - name: Cache Mint Packages
-      uses: actions/cache@v4
+      uses: actions/cache@v4.3.0
       with:
         path: /usr/local/lib/mint
         key: ${{ runner.os }}-mint-${{ hashFiles('Mintfile') }}
@@ -75,13 +75,13 @@ jobs:
           -destination '${{ env.destination }}'
 
     - name: Checkout Example Server
-      uses: actions/checkout@v4
+      uses: actions/checkout@v4.4.0
       with:
         repository: afterpay/sdk-example-server
         path: ./example-server
 
     - name: Setup Example Server
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v4.4.0
       with:
         node-version: 16
 
@@ -111,7 +111,7 @@ jobs:
 
     - name: Upload UI test artifacts
       if: ${{ always() }}
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v4.6.2
       with:
         name: xcresults
         path: /Users/runner/Library/Developer/Xcode/DerivedData/Afterpay-*/Logs/Test/*
@@ -121,7 +121,7 @@ jobs:
     runs-on: macos-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4.4.0
       with:
         fetch-depth: 0
 
@@ -142,7 +142,7 @@ jobs:
       workspace: .swiftpm/xcode/package.xcworkspace
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v4.4.0
 
     - name: Validate Swift Package
       run: |
