@@ -170,7 +170,13 @@ final class CheckoutV2ViewController:
     decidePolicyFor navigationAction: WKNavigationAction,
     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
   ) {
-    guard let url = navigationAction.request.url, navigationAction.targetFrame == nil else {
+    guard
+      let url = navigationAction.request.url,
+      CheckoutNavigationPolicy.shouldOpenExternally(
+        url,
+        isNewWindow: navigationAction.targetFrame == nil
+      )
+    else {
       return decisionHandler(.allow)
     }
 
@@ -183,6 +189,10 @@ final class CheckoutV2ViewController:
     didFailProvisionalNavigation navigation: WKNavigation!,
     withError error: Error
   ) {
+    if CheckoutNavigationPolicy.shouldIgnore(error) {
+      return
+    }
+
     handleError(webView: webView, error: error)
   }
 
