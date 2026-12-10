@@ -12,19 +12,17 @@ import XCTest
 
 final class CheckoutNavigationPolicyTests: XCTestCase {
 
-  func testIgnoresNSURLErrorCancelled() {
-    let error = NSError(domain: NSURLErrorDomain, code: NSURLErrorCancelled)
-    XCTAssertTrue(CheckoutNavigationPolicy.shouldIgnore(error))
-  }
-
-  func testIgnoresURLErrorCancelled() {
-    let error = URLError(.cancelled)
-    XCTAssertTrue(CheckoutNavigationPolicy.shouldIgnore(error))
-  }
-
   func testIgnoresWebKitFrameLoadInterruptedByPolicyChange() {
     let error = NSError(domain: "WebKitErrorDomain", code: 102)
     XCTAssertTrue(CheckoutNavigationPolicy.shouldIgnore(error))
+  }
+
+  func testDoesNotIgnoreNSURLErrorCancelled() {
+    let nsError = NSError(domain: NSURLErrorDomain, code: NSURLErrorCancelled)
+    let urlError = URLError(.cancelled)
+
+    XCTAssertFalse(CheckoutNavigationPolicy.shouldIgnore(nsError))
+    XCTAssertFalse(CheckoutNavigationPolicy.shouldIgnore(urlError))
   }
 
   func testDoesNotIgnoreRealNetworkErrors() {

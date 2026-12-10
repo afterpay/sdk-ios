@@ -38,16 +38,7 @@ enum CheckoutNavigationPolicy {
 
   static func shouldIgnore(_ error: Error) -> Bool {
     let nsError = error as NSError
-
-    if nsError.domain == NSURLErrorDomain && nsError.code == NSURLErrorCancelled {
-      return true
-    }
-
-    if nsError.domain == webKitErrorDomain && nsError.code == frameLoadInterruptedByPolicyChangeCode {
-      return true
-    }
-
-    return false
+    return nsError.domain == webKitErrorDomain && nsError.code == frameLoadInterruptedByPolicyChangeCode
   }
 
 }
