@@ -130,9 +130,9 @@ final class CheckoutWebViewController:
       return decisionHandler(.allow)
     }
 
-    let shouldOpenExternally = navigationAction.targetFrame == nil
+    let isNewWindowNavigation = navigationAction.targetFrame == nil
 
-    switch (shouldOpenExternally, Completion(url: url)) {
+    switch (isNewWindowNavigation, Completion(url: url)) {
     case (true, _):
       decisionHandler(.cancel)
       UIApplication.shared.open(url)
@@ -154,7 +154,12 @@ final class CheckoutWebViewController:
       }
 
     case (false, nil):
-      decisionHandler(.allow)
+      if CheckoutNavigationPolicy.hasExternalScheme(url) {
+        decisionHandler(.cancel)
+        UIApplication.shared.open(url)
+      } else {
+        decisionHandler(.allow)
+      }
     }
   }
 
@@ -194,6 +199,10 @@ final class CheckoutWebViewController:
     didFailProvisionalNavigation navigation: WKNavigation!,
     withError error: Error
   ) {
+    if CheckoutNavigationPolicy.shouldIgnore(error) {
+      return
+    }
+
     let alert = Alerts.failedToLoad(
       retry: { [checkoutUrl] in
         webView.load(URLRequest(url: checkoutUrl))
